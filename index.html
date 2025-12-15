@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio Hồng Pastel</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    animation: pastelBlink 5s infinite;
+    overflow-x:hidden;
+    position:relative;
+    background:#fde2f0;
+}
+@keyframes pastelBlink{
+    0%{background:#fde2f0}
+    25%{background:#fbd0e6}
+    50%{background:#fff0f7}
+    75%{background:#f7c1dc}
+    100%{background:#fde2f0}
+}
+
+.bow{
+    position:fixed;
+    font-size:28px;
+    pointer-events:none;
+    opacity:.85;
+    animation:float 4s ease-in-out infinite;
+}
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(20px)}
+    100%{transform:translateY(0)}
+}
+.b1{top:20px;left:20px}
+.b2{top:120px;right:25px}
+.b3{bottom:80px;left:15px}
+.b4{bottom:30px;right:20px}
+
+.container{
+    max-width:650px;
+    margin:30px auto;
+    background:#fff5fa;
+    border-radius:28px;
+    box-shadow:0 10px 25px rgba(255,170,200,.35);
+    padding:30px;
+    position:relative;
+    z-index:1;
+}
+
+.menu{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    margin-bottom:20px;
+}
+.menu button{
+    background:#f6a5c0;
+    border:none;
+    color:white;
+    padding:10px 18px;
+    border-radius:20px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.menu button:hover{
+    background:#ee7fa8;
+}
+
+.page{
+    display:none;
+    animation:fade .6s;
+}
+.page.active{display:block}
+@keyframes fade{
+    from{opacity:0;transform:translateY(12px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+h2{color:#e7548c}
+p{color:#555}
+img{width:100%;border-radius:20px;margin-top:10px}
+
+/* ===== HIỆU ỨNG TUYẾT ===== */
+.snowflake {
+    position: fixed;
+    top: -10px;
+    z-index: 9999;
+    user-select: none;
+    pointer-events: none;
+    color: #fff;
+    font-size: 1em;
+    animation-name: fall;
+    animation-duration: 10s;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear;
+}
+
+@keyframes fall {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(100vh) translateX(50px); }
+}
+
+/* ===== CÂY NOEL + STICKER ===== */
+.christmas-tree{
+    position:fixed;
+    bottom:0;
+    right:20px;
+    width:120px;
+    z-index:2;
+    animation: floatTree 2s ease-in-out infinite alternate;
+}
+@keyframes floatTree{
+    0%{transform:translateY(0)}
+    100%{transform:translateY(-10px)}
+}
+.sticker{
+    position:absolute;
+    width:20px;
+    animation: floatSticker 3s ease-in-out infinite alternate;
+}
+@keyframes floatSticker{
+    0%{transform:translateY(0)}
+    100%{transform:translateY(-8px)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="bow b1">🎀</div>
+<div class="bow b2">🎀</div>
+<div class="bow b3">🎀</div>
+<div class="bow b4">🎀</div>
+
+<!-- Cây Noel -->
+<img class="christmas-tree" src="https://i.ibb.co/qm5FQxv/christmas-tree.png" alt="Cây Noel">
+
+<!-- Sticker trang trí cây -->
+<img class="sticker" src="https://i.ibb.co/ZVh01dm/star.png" style="bottom:140px; right:60px;" alt="Ngôi sao">
+<img class="sticker" src="https://i.ibb.co/jgq1n5G/ball-red.png" style="bottom:100px; right:50px;" alt="Quả cầu đỏ">
+<img class="sticker" src="https://i.ibb.co/9nZ8h6Q/ball-blue.png" style="bottom:80px; right:70px;" alt="Quả cầu xanh">
+
+<div class="container">
+
+    <div class="menu">
+        <button onclick="showPage('home')">Trang chủ</button>
+        <button onclick="showPage('about')">Giới thiệu</button>
+        <button onclick="showPage('activity')">Hoạt động</button>
+    </div>
+
+    <div id="home" class="page active">
+        <h2>💗 Xin chào</h2>
+        <p>Mình là <b>Hồ Thị Quỳnh Giang</b></p>
+        <p>"Học không ngừng nghỉ, kiến tạo tương lai"</p>
+    </div>
+
+    <div id="about" class="page">
+        <h2>🌸 Giới thiệu</h2>
+        <p>🏫 THCS & THPT Minh Hòa</p>
+        <p>📚 Lớp 12/3</p>
+
+        <p>
+            💖 Sở thích: Toán, bóng chuyền, picnic<br>
+            Đi picnic: gắn kết tình bạn qua hoạt động tập thể, giải tỏa căng thẳng
+            và cải thiện sức khỏe tinh thần, đồng thời tăng cường sức khỏe thể chất
+            nhờ các trò chơi và vận động ngoài trời, tạo ra những kỷ niệm đáng nhớ
+            và giúp mọi người thư giãn, tái tạo năng lượng.
+        </p>
+
+        <img src="https://i.ibb.co/yS5CPhF/picnic.png" alt="Đi picnic">
+
+        <p>🎵 Âm nhạc yêu thích: Có phải vì anh, Một mình, Người đầu tiên</p>
+
+        <!-- Có phải vì anh -->
+        <img src="https://i.ibb.co/5YYvM5NiMhl1l1WEj/co-phai-vi-anh.png" alt="Có phải vì anh">
+
+        <!-- Một mình -->
+        <img src="https://i.ibb.co/JQv2cY8/mot-minh.png" alt="Một mình">
+
+        <!-- Người đầu tiên -->
+        <img src="https://i.ibb.co/gvh80czUEwIfuOyYa/nguoi-dau-tien.png" alt="Người đầu tiên">
+
+        <p>🏡 Quê hương: Nghệ An</p>
+        <img src="https://i.ibb.co/TgTzcLBvt2DrnVwRI/que-huong.png" alt="Quê hương Nghệ An">
+
+        <p>📍 Địa chỉ: Ấp Tân Minh, xã Minh Thạnh</p>
+
+        <p>📞 Số điện thoại: 0978572910</p>
+
+        <p>🧑‍🏫 Giáo viên chủ nhiệm: cô Nhung</p>
+
+        <p>🎓 Trường Đại Học yêu thích: Đại học Quốc Gia Tp HCM</p>
+        <img src="https://i.ibb.co/0VB7oH1L/dai-hoc.png" alt="Đại học Quốc Gia Tp HCM">
+
+        <p>🔗 Locket: <a href="https://locket.cam/giang12122008" target="_blank">https://locket.cam/giang12122008</a></p>
+    </div>
+
+    <div id="activity" class="page">
+        <h2>🎀 Hoạt động</h2>
+        <p>Vui chơi cùng bạn bè</p>
+        <p>Học tập chăm chỉ</p>
+    </div>
+
+</div>
+
+<script>
+function showPage(id){
+    document.querySelectorAll('.page')
+        .forEach(p=>p.classList.remove('active'));
+document.getElementById(id)
+        .classList.add('active');
+}
+
+/* ===== TẠO TUYẾT ===== */
+const snowCount = 50;
+for(let i=0;i<snowCount;i++){
+    let snow = document.createElement('div');
+    snow.className = 'snowflake';
+    snow.style.left = Math.random()*100 + 'vw';
+    snow.style.fontSize = (Math.random()*10 + 10) + 'px';
+    snow.style.animationDuration = (Math.random()*5 + 5) + 's';
+    snow.style.opacity = Math.random();
+    snow.textContent = '❄';
+    document.body.appendChild(snow);
+}
+</script>
+
+</body>
+</html>
